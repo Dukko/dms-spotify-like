@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PopoutComponent {
     id: root
@@ -37,10 +38,10 @@ PopoutComponent {
     readonly property var availableDevices: AudioService.getAvailableSinks()
 
     // Flyouts use QtQuick.Controls Popup parented to the overlay of this
-    // popout's own window -- the same mechanism DankDropdown and every
+    // popout's own window -- the same mechanism DDropdown and every
     // context menu in this shell use. On Wayland this renders as a real
     // xdg-popup subsurface, so it can extend past this card's edges without
-    // being clipped to it, and (unlike a second independent DankPopout
+    // being clipped to it, and (unlike a second independent DPopout
     // window) it doesn't fight this popout's own focus-grab/dismiss logic.
     function openFlyout(popout, anchorItem) {
         if (!anchorItem)
@@ -156,7 +157,7 @@ PopoutComponent {
         }
     }
 
-    DankTooltipV2 {
+    DTooltipV2 {
         id: sharedTooltip
     }
 
@@ -346,7 +347,7 @@ PopoutComponent {
                                         anchors.verticalCenter: parent.verticalCenter
                                         spacing: Theme.spacingM
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.verticalCenter: parent.verticalCenter
                                             name: root.getAudioDeviceIcon(deviceRow.modelData)
                                             size: 18
@@ -520,11 +521,11 @@ PopoutComponent {
                     width: parent.width
                     spacing: Theme.spacingXXS
 
-                    DankSeekbar {
+                    DSeekbar {
                         width: parent.width
                         height: 20
                         activePlayer: root.activePlayer
-                        // DankSeekbar.canSeek requires stableLength > 0; without
+                        // DSeekbar.canSeek requires stableLength > 0; without
                         // it the bar renders but silently refuses every seek.
                         stableLength: root.stableLength
                         isSeeking: root.isSeeking
@@ -583,7 +584,7 @@ PopoutComponent {
                             anchors.centerIn: parent
                             color: shuffleArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.12) : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "shuffle"
                                 size: 20
@@ -614,7 +615,7 @@ PopoutComponent {
                             anchors.centerIn: parent
                             color: prevArea.containsMouse ? Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency) : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "skip_previous"
                                 size: 24
@@ -642,7 +643,7 @@ PopoutComponent {
                             anchors.centerIn: parent
                             color: Theme.primary
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: root.activePlayer && root.activePlayer.playbackState === MprisPlaybackState.Playing ? "pause" : "play_arrow"
                                 size: 28
@@ -671,7 +672,7 @@ PopoutComponent {
                             anchors.centerIn: parent
                             color: nextArea.containsMouse ? Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency) : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "skip_next"
                                 size: 24
@@ -700,7 +701,7 @@ PopoutComponent {
                             anchors.centerIn: parent
                             color: repeatArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.12) : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: {
                                     if (!root.activePlayer)
@@ -743,7 +744,7 @@ PopoutComponent {
                 spacing: Theme.spacingM
                 visible: root.showNoPlayerNow
 
-                DankIcon {
+                DIcon {
                     name: "music_note"
                     size: Theme.iconSize * 3
                     color: Theme.surfaceTextSecondary
@@ -783,7 +784,7 @@ PopoutComponent {
                 border.width: 1
                 opacity: enabledState ? 1 : 0.45
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: buttonRoot.iconName
                     size: 18
