@@ -10,5 +10,5 @@
   "settings": "./SpotifyLikeSettings.qml",
   "capabilities": ["dankbar-widget"],
   "permissions": ["settings_read", "settings_write", "process", "network"],
-  "requires_dms": ">=1.6.0"
+  "requires_dms": ">=2.0.0"
 }
